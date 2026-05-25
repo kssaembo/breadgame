@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Dynamic helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Under-the-hood, isolation by 4-digit or standard roomId
+    match /rooms/{roomId} {
+      // Anyone who knows the room ID can read the room status and join/get state
+      allow read, get: if isValidId(roomId);
+      allow create, update, delete: if isValidId(roomId);
+
+      match /teams/{teamId} {
+        allow read, get, list: if isValidId(roomId) && isValidId(teamId);
+        allow create, update, delete: if isValidId(roomId) && isValidId(teamId);
+      }
+
+      match /votes/{voteId} {
+        allow read, get, list: if isValidId(roomId);
+        allow create, update, delete: if isValidId(roomId);
+      }
+
+      match /results/{roundNum} {
+        allow read, get, list: if isValidId(roomId);
+        allow create, update, delete: if isValidId(roomId);
+      }
+    }
+  }
+}
