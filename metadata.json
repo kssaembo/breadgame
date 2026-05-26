@@ -1,0 +1,6 @@
+{
+  "name": "The Genius: Abundance & Famine",
+  "description": "더 지니어스의 풍요와 기근 게임을 백엔드 서버 없이 Firebase Firestore를 활용하여 교사와 학생이 학급에서 실시간 비밀 투표를 하며 상호작용하는 원페이지 웹 애플리케이션",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
